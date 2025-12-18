@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+
+        th,
+        td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .logout {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .logout a {
+            text-decoration: none;
+            background: #e74c3c;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="logout">
+        <a href="/logout">Logout</a>
+    </div>
+
+    <h1>Admin Dashboard</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Subject</th>
+                <th>Score</th>
+                <th>Total Questions</th>
+                <th>Percentage</th>
+                <th>Submitted At</th>
+            </tr>
+        </thead>
+        <tbody id="assessment-body">
+            <!-- Fetched data will appear here -->
+        </tbody>
+    </table>
+
+    <script>
+        fetch('/api/admin/assessments')
+            .then(res => res.json())
+            .then(data => {
+                const tbody = document.getElementById('assessment-body');
+                data.forEach(a => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+            <td>${a.userId}</td>
+            <td>${a.subject}</td>
+            <td>${a.score}</td>
+            <td>${a.totalQuestions}</td>
+            <td>${a.percentage}%</td>
+            <td>${new Date(a.submittedAt).toLocaleString()}</td>
+          `;
+                    tbody.appendChild(row);
+                });
+            })
+            .catch(err => {
+                console.error('Error loading assessments:', err);
+            });
+    </script>
+</body>
+
+</html>
